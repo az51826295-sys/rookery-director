@@ -23,7 +23,13 @@ Site: https://az51826295-sys.github.io/rookery-director/
 claude mcp add rookery-director -- npx rookery-director
 ```
 
-Tools: `director_decide` · `director_record` · `director_check` · `director_scorecard`.
+Tools: `director_decide` · `director_record` · `director_check` · `director_outcome` · `director_scorecard`.
+
+**Desktop agent app (0.5.0): `npx rookery-director app`.** Opens an app window on your computer. Give it a folder and a task: Rookery first shows **how the result will be checked** (commands that must exit 0, files that must exist, pages opened in a real browser with clicks and a reload, criteria a reviewer reads) — you can edit them, then they are locked. The chosen AI works only inside that folder, risky commands wait for your OK, and you get a **receipt**: checks passed, Rookery's prediction vs. the result, cost, time, screenshots. Uses your OpenAI key, stored only on your computer.
+
+**Learning loop (0.4.0): a failure becomes a lesson.** When `director_record` gets a fail, the director reads the whole chain of attempts on that task and picks one of three moves: change the **seat** (escalate to a stronger AI), change the **design** (same AI, change one thing in the brief — returned as a new decision to run), or **stop** (the approach itself is wrong; don't spend more). Each move comes with a one-line lesson, saved in your ledger and shown to later `director_decide` calls of the same kind — so the next brief starts from what failed last time.
+
+**`director_outcome` (0.4.0): did it do its job?** pass/fail only says the output passed its checks. Attach the real-world number afterwards (visitors, sign-ups, sales, replies) and later decisions of the same kind see it.
 
 **`director_check` (0.3.0): accept a result, or escalate?** Pass the decision id, the working AI's own confidence, and — if you ran one — a machine check (tests, a linter, an image-similarity gate). A machine verdict wins and costs $0. Otherwise the confidence is compared to a threshold calibrated on *your* ledger, because AIs report confidence higher than they hit. In our test ("same painter?" on 45 held-out public painting pairs, one run): machine gate first + calibrated confidence + escalation scored 93.3% vs. 91.1% for the expensive AI alone, at 31% of its cost.
 Env: `OPENAI_API_KEY` (the judge), `DIRECTOR_BRAIN` (default `gpt-5.6-luna`), `DIRECTOR_HOME`, `DIRECTOR_PRESET` (`claude-code` | `openai`).
