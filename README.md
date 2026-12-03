@@ -39,5 +39,5 @@ Env: `OPENAI_API_KEY` (the judge), `DIRECTOR_BRAIN` (default `gpt-5.6-luna`), `D
 ## Pricing
 
 Free: 10 decisions per month (recording results, checks and the scorecard are always free).
-Pro: $9/month, unlimited — put the license key you receive in `ROOKERY_LICENSE`.
+Pro: $9/month, unlimited. After paying, copy your license key from the Polar customer portal (https://polar.sh/rookery/portal — sign in with the email you paid with) and put it in `ROOKERY_LICENSE`.
 Buy Pro: https://buy.polar.sh/polar_cl_cuSeGkTUEXDjdTS7a6wtjl6vndt1wWB0spc771qTnXV
