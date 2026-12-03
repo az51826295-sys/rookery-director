@@ -25,7 +25,9 @@ claude mcp add rookery-director -- npx rookery-director
 
 Tools: `director_decide` · `director_record` · `director_check` · `director_outcome` · `director_scorecard`.
 
-**Desktop agent app (0.5.0): `npx rookery-director app`.** Opens an app window on your computer. Give it a folder and a task: Rookery first shows **how the result will be checked** (commands that must exit 0, files that must exist, pages opened in a real browser with clicks and a reload, criteria a reviewer reads) — you can edit them, then they are locked. The chosen AI works only inside that folder, risky commands wait for your OK, and you get a **receipt**: checks passed, Rookery's prediction vs. the result, cost, time, screenshots. Uses your OpenAI key, stored only on your computer.
+**Desktop agent app: `npx rookery-director app`.** Opens an app window on your computer. Give it a folder and a task: Rookery first shows **how the result will be checked** (commands that must exit 0, files that must exist, pages opened in a real browser with clicks and a reload, criteria a reviewer reads) — you can edit them, then they are locked. The chosen AI works only inside that folder, risky commands wait for your OK, and you get a **receipt**: checks passed, Rookery's prediction vs. the result, cost, time, screenshots. Uses your own OpenAI or Anthropic key, stored only on your computer.
+
+**한국어 안내·받기:** https://az51826295-sys.github.io/rookery-director/ko/
 
 **Windows, no Node needed:** [download Rookery-windows.zip](https://github.com/az51826295-sys/rookery-director/raw/main/download/Rookery-windows.zip) (34 MB) → unzip → double-click `Rookery.cmd`. It bundles the official signed Node.js runtime. The app tells you when a new version is out; unzip the new one over the old folder (your ledger and settings live in `~/.rookery` and stay).
 
